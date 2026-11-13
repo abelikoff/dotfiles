@@ -16,7 +16,7 @@ for _, ft in ipairs(vim.list_extend(vim.deepcopy(js_like), { "json", "jsonc", "c
   formatters[ft] = prettier
 end
 for _, ft in ipairs(vim.list_extend(vim.deepcopy(js_like), { "json", "jsonc", "css", "html", "yaml" })) do
-  filetypes[ft] = { expandtab = true, tabstop = 2, shiftwidth = 2, softtabstop = 2 }
+  filetypes[ft] = { expandtab = true, tabstop = 4, shiftwidth = 4, softtabstop = 4 }
 end
 
 return {

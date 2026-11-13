@@ -20,15 +20,15 @@ return {
     bash = { "shfmt" },
   },
 
-  -- 2-space indent, indent switch cases.
+  -- 4-space indent, indent switch cases.
   -- Remove this block if your projects define shfmt style in .editorconfig.
   formatter_opts = {
-    shfmt = { prepend_args = { "-i", "2", "-ci" } },
+    shfmt = { prepend_args = { "-i", "4", "-ci" } },
   },
 
   filetypes = {
-    sh = { expandtab = true, tabstop = 2, shiftwidth = 2, softtabstop = 2 },
-    bash = { expandtab = true, tabstop = 2, shiftwidth = 2, softtabstop = 2 },
-    zsh = { expandtab = true, tabstop = 2, shiftwidth = 2, softtabstop = 2 },
+    sh = { expandtab = true, tabstop = 4, shiftwidth = 4, softtabstop = 4 },
+    bash = { expandtab = true, tabstop = 4, shiftwidth = 4, softtabstop = 4 },
+    zsh = { expandtab = true, tabstop = 4, shiftwidth = 4, softtabstop = 4 },
   },
 }

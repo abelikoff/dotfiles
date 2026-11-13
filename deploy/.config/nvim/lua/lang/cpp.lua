@@ -42,9 +42,9 @@ return {
   },
 
   filetypes = {
-    c = { expandtab = true, tabstop = 2, shiftwidth = 2, softtabstop = 2 },
-    cpp = { expandtab = true, tabstop = 2, shiftwidth = 2, softtabstop = 2 },
-    cmake = { expandtab = true, tabstop = 2, shiftwidth = 2, softtabstop = 2 },
+    c = { expandtab = true, tabstop = 4, shiftwidth = 4, softtabstop = 4 },
+    cpp = { expandtab = true, tabstop = 4, shiftwidth = 4, softtabstop = 4 },
+    cmake = { expandtab = true, tabstop = 4, shiftwidth = 4, softtabstop = 4 },
   },
 
   dap = function()
