@@ -31,6 +31,10 @@ if [ -d $HOME/.antigravity/antigravity/bin ]; then
     PATH=$PATH:$HOME/.antigravity/antigravity/bin
 fi
 
+if [ -f $HOME/.local/bin/agy ]; then
+    PATH=$HOME/.local/bin:$PATH
+fi
+
 
 # Flutter
 
