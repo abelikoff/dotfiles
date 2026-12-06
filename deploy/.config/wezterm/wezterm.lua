@@ -9,6 +9,7 @@ config.initial_rows = 45
 
 -- or, changing the font size and color scheme.
 config.font = wezterm.font_with_fallback {
+    'OpenMono Nerd',
     'GeistMono Nerd Font',
     'Berkeley Mono',
     'JetBrainsMono NF',
