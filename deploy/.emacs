@@ -114,8 +114,8 @@
 ;;         (t "Hack-9")))
 
 (defconst my-default-font
-  (cond ((and window-system (> (x-display-pixel-width) 2500)) "Berkeley Mono 10")
-        (t "Berkeley Mono 12")))
+  (cond ((and window-system (> (x-display-pixel-width) 2500)) "GeistMono Nerd Font 10")
+        (t "GeistMono Nerd Font 12")))
 
 ;; (defconst my-default-font "Berkeley Mono 12")
 
