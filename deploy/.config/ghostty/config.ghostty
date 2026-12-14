@@ -1,0 +1,70 @@
+# Ghostty shared configuration (cross-machine)
+#
+# Recommended location (Linux & macOS, Ghostty >= 1.2.3):
+#   ~/.config/ghostty/config.ghostty
+#   (On Ghostty < 1.2.3, name this file `config` instead.)
+#
+# Notes:
+# - Follow Ghostty's minimal-config philosophy: only override what you want
+#   changed; Ghostty ships with sensible defaults (including embedded
+#   JetBrains Mono, Nerd Fonts symbols, shell integration, and Cmd/Ctrl+click
+#   URL opening via `link-url = true`).
+# - Ghostty does NOT support inline comments; keep `#` comments on their own
+#   lines.
+# - Reload config live with Cmd+Shift+, (macOS) or Ctrl+Shift+, (Linux).
+
+# ---------------------------------------------------------------------------
+# Fonts
+# ---------------------------------------------------------------------------
+# Repeated `font-family` entries form an ordered fallback chain. Missing
+# families are skipped; if none are installed on a machine, Ghostty falls back
+# to its built-in JetBrains Mono and Nerd Fonts symbols.
+font-family = GeistMono Nerd Font
+font-family = Berkeley Mono
+font-family = JetBrainsMono Nerd Font
+font-family = FiraCode Nerd Font
+font-family = Hack Nerd Font Mono
+font-size = 11
+
+# ---------------------------------------------------------------------------
+# Theme & Window
+# ---------------------------------------------------------------------------
+theme = Dracula
+window-width = 100
+window-height = 45
+window-padding-balance = true
+
+# ---------------------------------------------------------------------------
+# Interaction & Clipboard
+# ---------------------------------------------------------------------------
+mouse-hide-while-typing = true
+copy-on-select = clipboard
+# Open URLs uses Ghostty's built-in default (Cmd+Click on macOS, Ctrl+Click on
+# Linux). Hover over a URL and press Ctrl+Shift+Y to copy it to the clipboard;
+# `performable:` ensures the key passes through when not hovering over a URL.
+keybind = performable:ctrl+shift+y=copy_url_to_clipboard
+
+# ---------------------------------------------------------------------------
+# Shell Integration & SSH
+# ---------------------------------------------------------------------------
+# Omitted features keep Ghostty's defaults (cursor, title, path). Enabling
+# ssh-terminfo and ssh-env prevents "unknown terminal type: xterm-ghostty"
+# errors when SSHing into remote hosts (Ghostty >= 1.2.0).
+shell-integration-features = ssh-terminfo,ssh-env
+
+# ---------------------------------------------------------------------------
+# Machine-Local Overrides (Optional)
+# ---------------------------------------------------------------------------
+# Leading `?` makes this include optional (no error if the file is absent).
+# Relative paths resolve from the directory containing this file, and Ghostty
+# loads `config-file` entries after the current file so local values override
+# shared defaults. Keep `local.ghostty` untracked (.gitignore) per machine.
+#
+# Example ~/.config/ghostty/local.ghostty:
+#   font-size = 14
+#   # Reset repeatable keys with an empty value before replacing them:
+#   font-family = ""
+#   font-family = Berkeley Mono
+#   # Platform-specific tweaks (e.g., macOS):
+#   macos-option-as-alt = true
+config-file = ?local.ghostty
