@@ -21,6 +21,8 @@ config.font_size = 11
 config.color_scheme = 'Dracula (Official)'
 
 local act = wezterm.action
+local is_macos = wezterm.target_triple:find('darwin') ~= nil
+local open_link_mod = is_macos and 'SUPER' or 'CTRL'
 
 config.mouse_bindings = {
   -- Disable default single-click opening links and make it select text instead
@@ -29,11 +31,31 @@ config.mouse_bindings = {
     mods = 'NONE',
     action = act.CompleteSelection 'ClipboardAndPrimarySelection',
   },
-  -- Require holding CTRL and left-clicking to open the link at cursor
+  -- Open link on Cmd+Click (macOS) or Ctrl+Click (Linux) to match Ghostty
   {
     event = { Up = { streak = 1, button = 'Left' } },
-    mods = 'CTRL',
+    mods = open_link_mod,
     action = act.OpenLinkAtMouseCursor,
+  },
+  -- Prevent terminal apps from receiving the modifier-click downstroke
+  {
+    event = { Down = { streak = 1, button = 'Left' } },
+    mods = open_link_mod,
+    action = act.Nop,
+  },
+}
+
+config.keys = {
+  -- QuickSelect URLs with Ctrl+Shift+Y (lowercase tag copies, uppercase copies & pastes)
+  {
+    key = 'Y',
+    mods = 'CTRL|SHIFT',
+    action = act.QuickSelectArgs {
+      label = 'copy url',
+      patterns = {
+        [=[https?://[^\s"'`<>()\[\]{}]*[^\s"'`<>()\[\]{}.,;:!?]]=],
+      },
+    },
   },
 }
 
