@@ -161,24 +161,22 @@ zstyle -e ':completion:*' matcher-list '
 
 # History configuration
 
-#HISTFILE="$HOME/.zsh_history"
-HISTFILE="${XDG_STATE_HOME}/zsh/history"
+HISTFILE="${XDG_STATE_HOME:-$HOME/.local/state}/zsh/history"
 HISTSIZE=1000000
 SAVEHIST=1000000
-HISTDUPE=erase
 
 setopt EXTENDED_HISTORY
+setopt HIST_FCNTL_LOCK        # Use OS file locking to prevent corruption across shells
+setopt INC_APPEND_HISTORY
 setopt HIST_IGNORE_SPACE
-setopt HIST_SAVE_NO_DUPS
-setopt HIST_FIND_NO_DUPS
 setopt HIST_IGNORE_DUPS
 setopt HIST_IGNORE_ALL_DUPS
+setopt HIST_SAVE_NO_DUPS
+setopt HIST_FIND_NO_DUPS
 setopt HIST_EXPIRE_DUPS_FIRST
-setopt INC_APPEND_HISTORY
 unsetopt SHARE_HISTORY
 
-HISTORY_IGNORE="(l[s,a,l]*|cd|git p?o|git pu[ll,sh] origin*|git ci -a|git [st*,diff]*|gdw|git diff *|pwd|exit|cd ..|vlc *|mpv[x,] *|ssh-add|history |hh |yt-dlp *|gallery-dl *)"
-
+HISTORY_IGNORE="(l[sal]*|cd|git p?o|git (pull|push) origin*|git ci -a|git (st*|diff*)|gdw|git diff *|pwd|exit|cd ..|vlc *|mpv[x,]*|ssh-add|history |hh |yt-dlp |gallery-dl )"
 
 # additional configs
 
