@@ -113,11 +113,11 @@
 ;;         (is-macintosh "Hack-12")
 ;;         (t "Hack-9")))
 
-(defconst my-default-font
-  (cond ((and window-system (> (x-display-pixel-width) 2500)) "GeistMono Nerd Font 10")
-        (t "GeistMono Nerd Font 12")))
+;;(defconst my-default-font
+;;  (cond ((and window-system (> (x-display-pixel-width) 2500)) "OpenMono Nerd 10")
+;;       (t "OpenMono Nerd 12")))
 
-;; (defconst my-default-font "Berkeley Mono 12")
+(defconst my-default-font "OpenMono Nerd 12")
 
 (require 'cl)                           ; required for lexical-let
 
@@ -202,7 +202,7 @@ frame to the next available font allowing quick assessment of different fonts.
                           "Verily Serif Mono"
                           "saxMono"
 
-                          
+
                           "-dec-terminal-medium-r-normal-*-*-140-*-*-c-*-iso8859-1"
                           "-xos4-terminus-medium-r-normal--14-140-*-*-*-*-*-*"
                           ))
@@ -252,8 +252,8 @@ frame to the next available font allowing quick assessment of different fonts.
 
 (cond ((file-exists-p "~/.theme-monokai")
        (load-theme 'monokai t))
-      ((file-exists-p "~/.theme-dracula")
-       (load-theme 'dracula t))
+      ((file-exists-p "~/.theme-solarized")
+       (load-theme 'solarized-dark t))
       ((file-exists-p "~/.theme-nord")
        (load-theme 'nord t))
       ((file-exists-p "~/.theme-zenburn")
@@ -261,7 +261,7 @@ frame to the next available font allowing quick assessment of different fonts.
       ((file-exists-p "~/.theme-onedark")
        (load-theme 'atom-one-dark t))
       (t
-       (load-theme 'solarized-dark t)))
+       (load-theme 'dracula t)))
 
 (add-hook 'window-setup-hook '(lambda () (set-cursor-color "red")))
 (add-hook 'after-make-frame-functions
